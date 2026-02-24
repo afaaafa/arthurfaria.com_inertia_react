@@ -1,24 +1,57 @@
-# README
+# Brainrot Personal Portfolio
 
-This README would normally document whatever steps are necessary to get the
-application up and running.
+A personal portfolio with an Instagram Reels–style layout: vertical scroll, full-height cards, and snap scrolling. Built with Ruby on Rails, Inertia.js, and React.
 
-Things you may want to cover:
+## Stack
 
-* Ruby version
+- **Backend:** Ruby on Rails 8
+- **Frontend:** React 19, Inertia.js, TypeScript, Tailwind CSS
+- **Assets:** Vite
 
-* System dependencies
+## How to run
 
-* Configuration
+**Requirements:** Ruby (see `.ruby-version` if present), Node.js, npm.
 
-* Database creation
+```bash
+# Install Ruby dependencies
+bundle install
 
-* Database initialization
+# Install Node dependencies
+npm install
 
-* How to run the test suite
+# Run the app (Rails server + Tailwind watch + Vite dev server)
+bin/dev
+```
 
-* Services (job queues, cache servers, search engines, etc.)
+Then open [http://localhost:3000](http://localhost:3000). Root path renders the home page with the Reels-style feed.
 
-* Deployment instructions
+## Directory structure
 
-* ...
+```
+arthurfaria.com/
+├── app/
+│   ├── controllers/          # Rails controllers (home, inertia_example, etc.)
+│   ├── frontend/             # React/Inertia frontend
+│   │   ├── components/       # Reusable UI components
+│   │   │   └── reels/        # ReelCard, ReelTemplateLayout
+│   │   ├── entrypoints/      # Vite entry points (inertia.tsx, application.css)
+│   │   ├── pages/            # Inertia page components (one per route)
+│   │   │   ├── home/
+│   │   │   └── inertia_example/
+│   │   └── types/            # TypeScript types and globals
+│   ├── views/
+│   │   └── layouts/         # HTML layout (application.html.erb)
+│   ├── helpers/
+│   ├── models/
+│   ├── mailers/
+│   ├── jobs/
+│   └── assets/               # Tailwind build output, stylesheets
+├── config/                   # Rails config (routes, etc.)
+├── db/                       # Schema and migrations
+├── bin/
+│   └── dev                  # Starts Rails + Tailwind + Vite (via Procfile.dev)
+├── Procfile.dev              # web, css, vite processes
+├── Gemfile
+├── package.json
+└── vite.config.ts
+```
