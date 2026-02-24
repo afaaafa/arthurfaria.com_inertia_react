@@ -2,3 +2,13 @@
 
 @plugin '@tailwindcss/typography';
 @plugin '@tailwindcss/forms';
+
+:root {
+  --page-bg: #0C1014;
+}
+
+html,
+body {
+  background-color: var(--page-bg);
+  min-height: 100%;
+}
