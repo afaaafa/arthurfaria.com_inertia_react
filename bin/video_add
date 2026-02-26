@@ -1,0 +1,92 @@
+#!/usr/bin/env ruby
+# frozen_string_literal: true
+
+# Download a video from URL with yt-dlp, trim between two timestamps with ffmpeg,
+# and save the result to public/video. The original download is removed.
+#
+# Usage:
+#   ./bin/video_add URL START_TIMESTAMP END_TIMESTAMP OUTPUT_FILENAME
+#
+# Timestamps: HH:MM:SS or MM:SS (e.g. 00:01:00, 01:30).
+#
+# Example:
+#   ./bin/video_add "https://youtube.com/watch?v=xxx" 00:01:00 00:02:30 my_video.mp4
+#
+# Requires: yt-dlp, ffmpeg (must be on PATH).
+# 
+
+require "fileutils"
+require "time"
+
+def parse_timestamp(ts)
+  parts = ts.to_s.strip.split(":").map(&:to_i)
+  case parts.size
+  when 2 then parts[0] * 60 + parts[1]                     # MM:SS
+  when 3 then parts[0] * 3600 + parts[1] * 60 + parts[2]   # HH:MM:SS
+  else raise ArgumentError, "Invalid timestamp: #{ts}. Use HH:MM:SS or MM:SS."
+  end
+end
+
+def main
+  url = ARGV[0]
+  filename = ARGV[1] || "output.mp4"
+  start_ts = ARGV[2] || "00:00:00"
+  end_ts = ARGV[3] || "00:00:30"
+
+  if [url, start_ts, end_ts, filename].any? { |arg| arg.to_s.empty? }
+    puts "Usage: #{$PROGRAM_NAME} url output_filename start_ts end_ts"
+    puts "Example: #{$PROGRAM_NAME} 'https://youtube.com/watch?v=xxx' subway-surfers.mp4 00:00:00 00:00:30"
+    exit 1
+  end
+
+  start_sec = parse_timestamp(start_ts)
+  end_sec = parse_timestamp(end_ts)
+  duration_sec = end_sec - start_sec
+
+  if duration_sec <= 0
+    warn "Error: end timestamp must be after start timestamp."
+    exit 1
+  end
+
+  project_root = File.expand_path("..", __dir__)
+  out_dir = File.join(project_root, "public", "videos")
+  FileUtils.mkdir_p(out_dir)
+
+  base_name = "original_#{Time.now.to_i}"
+  original_template = File.join(out_dir, "#{base_name}.%(ext)s")
+  final_path = File.join(out_dir, filename)
+
+  puts "Downloading with yt-dlp..."
+  ok = system(
+    "yt-dlp",
+    "-f", "bestvideo[ext=mp4]+bestaudio[ext=m4a]/best[ext=mp4]/best",
+    "--merge-output-format", "mp4",
+    "-o", original_template,
+    url
+  )
+  unless ok
+    warn "Download failed. Check the URL and ensure yt-dlp is installed."
+    exit 1
+  end
+
+  original_path = Dir[File.join(out_dir, "#{base_name}.*")].first
+  unless original_path && File.file?(original_path)
+    warn "Downloaded file not found."
+    exit 1
+  end
+
+  duration_ff = format("%02d:%02d:%02d", duration_sec / 3600, (duration_sec % 3600) / 60, duration_sec % 60)
+
+  puts "Trimming with ffmpeg (-ss #{start_ts} -t #{duration_ff})..."
+  ok = system("ffmpeg", "-y", "-i", original_path, "-ss", start_ts, "-t", duration_ff, "-c", "copy", final_path)
+  unless ok
+    warn "Trim failed. Ensure ffmpeg is installed."
+    FileUtils.rm_f(original_path)
+    exit 1
+  end
+
+  FileUtils.rm_f(original_path)
+  puts "Done. Output: #{final_path}"
+end
+
+main
