@@ -15,7 +15,8 @@ const REEL_COUNT = 5;
 const VIDEO_PATHS = [
   "/videos/gta-01.mp4",
   "/videos/minecraft-01.mp4",
-  "/videos/subway-surfers-01.mp4"
+  "/videos/subway-surfers-01.mp4",
+  "/videos/roblox-01.mp4"
 ];
 
 const CONTACT_INFO = {
@@ -59,7 +60,7 @@ export default function Index() {
             avatarUrl="/profile.jpg"
             email="af.arthurfaria@gmail.com"
             location="Belo Horizonte, Brazil 🇧🇷"
-            bio="Software Engineer with 3+ years of experience building products. I bridge the gap between technical excellence and business growth, specializing in Product Engineering."
+            bio="Software Engineer with 3+ years of experience building products. I bridge the gap between technical excellence and business growth."
             linkedinUrl={CONTACT_INFO.linkedin}
             githubUrl={CONTACT_INFO.github}
             languages={LANGUAGES}
