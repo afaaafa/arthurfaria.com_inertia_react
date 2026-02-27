@@ -17,3 +17,5 @@ export {
   ReelTemplateWelcome,
   type ReelTemplateWelcomeProps,
 } from './ReelTemplateWelcome';
+
+export { ReelVideo, type ReelVideoProps } from './ReelVideo';

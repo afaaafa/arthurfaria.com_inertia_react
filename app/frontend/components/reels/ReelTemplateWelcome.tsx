@@ -84,7 +84,7 @@ export function ReelTemplateWelcome({
             whileHover={{ scale: 1.02 }}
             transition={hoverSpring}
           >
-            <span className="underline decoration-yellow-400 decoration-2">{email}</span>
+            <span className="underline decoration-yellow-400 decoration-2 text-white">{email}</span>
             <span className="rounded-full border-2 border-black bg-yellow-400 px-2 py-0.5 text-xs font-bold uppercase text-yellow-950">
               {location}
             </span>

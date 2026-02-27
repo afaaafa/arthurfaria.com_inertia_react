@@ -69,20 +69,20 @@ export function ReelTemplateExperience({
             initial="start"
             animate={isActive ? "visible" : "start"}
           >
-            <motion.p className="text-sm font-normal opacity-90" variants={itemFadeInUp}>
+            <motion.p className="text-base font-normal opacity-90" variants={itemFadeInUp}>
               {roleTitle}
             </motion.p>
-            <motion.p className="mt-1 text-2xl font-bold" variants={itemFadeInUp}>
+            <motion.p className="mt-1 text-3xl font-bold" variants={itemFadeInUp}>
               {company}
             </motion.p>
             {period != null && period !== "" && (
-              <motion.p className="mt-1 text-xs font-medium opacity-80" variants={itemFadeInUp}>
+              <motion.p className="mt-1 text-sm font-medium opacity-80" variants={itemFadeInUp}>
                 {period}
               </motion.p>
             )}
             {tag != null && tag !== "" && (
               <motion.span
-                className={`mt-2 inline-flex w-fit rounded-full ${tagColor ?? "bg-red-600"} px-3 py-1 text-sm font-medium text-white`}
+                className={`mt-2 inline-flex w-fit rounded-full ${tagColor ?? "bg-red-600"} px-3 py-1 text-base font-medium text-white`}
                 variants={itemFadeInUp}
               >
                 {tag}
@@ -90,7 +90,7 @@ export function ReelTemplateExperience({
             )}
             <motion.div className="mt-4 border-t border-neutral-600" aria-hidden variants={itemFadeInUp} />
             <motion.ul
-              className="mt-4 list-disc space-y-2 pl-5 text-sm leading-relaxed opacity-95"
+              className="mt-4 list-disc space-y-2 pl-5 text-base leading-relaxed opacity-95"
               variants={achievementsStagger}
             >
               {achievements.map((item, i) => (

@@ -4,12 +4,18 @@ import {
   ReelTemplateExperience,
   ReelTemplateLayout,
   ReelTemplateWelcome,
+  ReelVideo,
 } from "@/components/reels";
+
+import { useState } from "react";
 
 const REEL_COUNT = 5;
 
-const PLACEHOLDER_IMAGE =
-  "https://egw.news/uploads/news/1/17/1746781166834_1746781166835.webp";
+const VIDEO_PATHS = [
+  "/videos/gta-01.mp4",
+  "/videos/minecraft-01.mp4",
+  "/videos/subway-surfers-01.mp4",
+];
 
 const CONTACT_INFO = {
   linkedin: "https://www.linkedin.com/in/arfaria/",
@@ -30,6 +36,17 @@ const FRAMEWORKS = [
 ];
 
 export default function Index() {
+  const [reelVideoIndices] = useState(() =>
+    Array.from({ length: REEL_COUNT }, () =>
+      Math.floor(Math.random() * VIDEO_PATHS.length)
+    )
+  );
+
+  const videoForReel = (reelIndex: number) =>
+    VIDEO_PATHS[reelVideoIndices[reelIndex]];
+
+  const videoClassName = "h-full w-full rounded-b-2xl object-cover";
+
   return (
     <div className="flex h-screen flex-col overflow-hidden py-4">
       <ReelsProvider reelCount={REEL_COUNT}>
@@ -44,10 +61,10 @@ export default function Index() {
             languages={LANGUAGES}
             frameworks={FRAMEWORKS}
             lowerContent={
-              <img
-                src={PLACEHOLDER_IMAGE}
-                alt=""
-                className="h-full w-full rounded-b-2xl object-cover"
+              <ReelVideo
+                reelIndex={0}
+                src={videoForReel(0)}
+                className={videoClassName}
               />
             }
           />
@@ -69,10 +86,10 @@ export default function Index() {
               "Reduced controller and model complexity using Ruby POROs; delivered talks on OOP and Sidekiq Enterprise",
             ]}
             lowerContent={
-              <img
-                src={PLACEHOLDER_IMAGE}
-                alt=""
-                className="h-full w-full rounded-b-2xl object-cover"
+              <ReelVideo
+                reelIndex={1}
+                src={videoForReel(1)}
+                className={videoClassName}
               />
             }
           />
@@ -92,10 +109,10 @@ export default function Index() {
               "Increased CTR by 60% on “Contact Us” button for a solar energy landing page",
             ]}
             lowerContent={
-              <img
-                src={PLACEHOLDER_IMAGE}
-                alt=""
-                className="h-full w-full rounded-b-2xl object-cover"
+              <ReelVideo
+                reelIndex={2}
+                src={videoForReel(2)}
+                className={videoClassName}
               />
             }
           />
@@ -114,10 +131,10 @@ export default function Index() {
               "Developed a lead-generation landing page with gated content delivery, automatically unlocking digital rewards after sign-up to drive newsletter growth",
             ]}
             lowerContent={
-              <img
-                src={PLACEHOLDER_IMAGE}
-                alt=""
-                className="h-full w-full rounded-b-2xl object-cover"
+              <ReelVideo
+                reelIndex={3}
+                src={videoForReel(3)}
+                className={videoClassName}
               />
             }
           />
@@ -138,10 +155,10 @@ export default function Index() {
               </div>
             }
             lowerContent={
-              <img
-                src={PLACEHOLDER_IMAGE}
-                alt=""
-                className="h-full w-full rounded-b-2xl object-cover"
+              <ReelVideo
+                reelIndex={4}
+                src={videoForReel(4)}
+                className={videoClassName}
               />
             }
           />
