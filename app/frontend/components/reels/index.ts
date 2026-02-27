@@ -19,3 +19,4 @@ export {
 } from './ReelTemplateWelcome';
 
 export { ReelVideo, type ReelVideoProps } from './ReelVideo';
+export { LikeButton, type LikeButtonProps } from './LikeButton';

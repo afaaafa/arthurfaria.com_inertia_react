@@ -6,9 +6,9 @@ const navItems: Array<{
   target?: string;
 }> = [
   { label: "Home", href: "/", icon: "/Home.svg" },
-  { label: "Contato", href: "#contato", icon: "/Share.svg" },
-  { label: "Posts", href: "https://afaaafa.substack.com", icon: "/Grid.svg", target: "_blank" },
-  { label: "Perfil", href: "#perfil", icon: "/profile.jpg", isImage: true }
+  { label: "Contact", href: "#contact", icon: "/Direct.svg" },
+  { label: "Posts", href: "https://afaaafa.substack.com", icon: "/Explore.svg", target: "_blank" },
+  { label: "Profile", href: "#profile", icon: "/profile.jpg", isImage: true }
 
 ];
 
@@ -27,7 +27,7 @@ export function NavSidebar() {
             key={item.label}
             href={item.href}
             target={item.target ?? "_self"}
-            className="flex items-center gap-3 rounded-lg py-2.5 px-3 text-neutral-300 transition-colors hover:bg-[#25282C] hover:text-white"
+            className={`${item.label === "Profile" ? "mt-4" : ""} flex items-center gap-3 rounded-lg py-2.5 px-3 text-neutral-300 transition-colors hover:bg-[#25282C] hover:text-white`}
           >
             {item.isImage ? (
               <img

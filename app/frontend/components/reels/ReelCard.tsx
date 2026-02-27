@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react';
+import { LikeButton } from './LikeButton';
 
 export interface ReelCardProps {
   children: ReactNode;
@@ -19,6 +20,16 @@ export function ReelCard({ children, className = '' }: ReelCardProps) {
     >
       <div className="w-full h-full shadow-[0_4px_50px_20px_rgba(0,0,80,0.1)]">
         {children}
+      </div>
+
+      <div
+        className="
+          pointer-events-none
+          absolute -right-12 top-[65%] -translate-y-1/2
+          flex flex-col items-center gap-3
+        "
+      >
+        <LikeButton className="pointer-events-auto" />
       </div>
     </div>
   );
