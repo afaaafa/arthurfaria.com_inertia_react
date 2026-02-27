@@ -15,7 +15,7 @@ const REEL_COUNT = 5;
 const VIDEO_PATHS = [
   "/videos/gta-01.mp4",
   "/videos/minecraft-01.mp4",
-  "/videos/subway-surfers-01.mp4",
+  "/videos/subway-surfers-01.mp4"
 ];
 
 const CONTACT_INFO = {
@@ -56,19 +56,14 @@ export default function Index() {
           <ReelTemplateWelcome
             reelIndex={0}
             name="Arthur Faria"
+            avatarUrl="/profile.jpg"
             email="af.arthurfaria@gmail.com"
             location="Belo Horizonte, Brazil 🇧🇷"
+            bio="Software Engineer with 3+ years of experience building products. I bridge the gap between technical excellence and business growth, specializing in Product Engineering."
             linkedinUrl={CONTACT_INFO.linkedin}
             githubUrl={CONTACT_INFO.github}
             languages={LANGUAGES}
             frameworks={FRAMEWORKS}
-            lowerContent={
-              <ReelVideo
-                reelIndex={0}
-                src={videoForReel(0)}
-                className={videoClassName}
-              />
-            }
           />
         </ReelCard>
 
