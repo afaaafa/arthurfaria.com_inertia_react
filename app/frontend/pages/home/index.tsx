@@ -1,3 +1,5 @@
+import { NavSidebar } from "@/components/NavSidebar";
+
 import {
   ReelCard,
   ReelsProvider,
@@ -6,7 +8,6 @@ import {
   ReelTemplateWelcome,
   ReelVideo,
 } from "@/components/reels";
-
 import { useState } from "react";
 
 const REEL_COUNT = 5;
@@ -49,6 +50,7 @@ export default function Index() {
 
   return (
     <div className="flex h-screen flex-col overflow-hidden py-4">
+      <NavSidebar />
       <ReelsProvider reelCount={REEL_COUNT}>
         <ReelCard>
           <ReelTemplateWelcome
