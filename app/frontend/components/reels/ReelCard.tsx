@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react';
 import { LikeButton } from './LikeButton';
+import { MuteToggle } from './MuteToggle';
 
 export interface ReelCardProps {
   children: ReactNode;
@@ -31,6 +32,7 @@ export function ReelCard({ children, className = '', id }: ReelCardProps) {
           flex flex-col items-center gap-3
         "
       >
+        <MuteToggle className="pointer-events-auto" />
         <LikeButton className="pointer-events-auto" />
       </div>
     </div>

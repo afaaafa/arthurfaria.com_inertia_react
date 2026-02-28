@@ -5,7 +5,7 @@ import {
   ReelCard,
   ReelsProvider,
   ReelTemplateExperience,
-  ReelTemplateLayout,
+  ReelOnlyVideoTemplate,
   ReelTemplateWelcome,
   ReelVideo,
 } from "@/components/reels";
@@ -18,6 +18,7 @@ const VIDEO_PATHS = [
   "/videos/minecraft-01.mp4",
   "/videos/subway-surfers-01.mp4",
   "/videos/roblox-01.mp4",
+  "/videos/roblox-02.mp4",
   "/videos/satisfying-01.mp4",
   "/videos/satisfying-02.mp4",
   "/videos/barber-01.mp4"
@@ -143,27 +144,18 @@ export default function Index() {
         </ReelCard>
 
         <ReelCard>
-          <ReelTemplateLayout
-            upperContent={
-              <div className="flex h-full flex-col justify-center px-6">
-                <h2 className="text-xl font-bold">Education & beyond</h2>
-                <div className="mt-4 border-t border-neutral-600" aria-hidden />
-                <p className="mt-4 text-sm leading-relaxed opacity-95">
-                  B.Sc. Software Engineering, PUC Minas · 2022 – 2027
-                </p>
-                <p className="mt-4 text-sm leading-relaxed opacity-95">
-                  Interested in cybersecurity; found SSRF on LATAM and multiple IDORs on a white-label payment gateway. Licensed radio ham operator.
-                </p>
-              </div>
-            }
-            lowerContent={
+          <ReelOnlyVideoTemplate
+            title="POV: You are a software engineering student at PUC Minas"
+            videoContent={
               <ReelVideo
                 reelIndex={4}
-                src={videoForReel(4)}
+                src='/videos/pov.mp4'
                 className={videoClassName}
               />
             }
-          />
+          >
+            <p>B.Sc. Software Engineering, PUC Minas</p>
+          </ReelOnlyVideoTemplate>
         </ReelCard>
 
         <ReelCard id="contact">

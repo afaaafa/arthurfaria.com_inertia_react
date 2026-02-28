@@ -11,6 +11,9 @@ import {
 export interface ReelsContextValue {
   activeReelIndex: number;
   scrollToReel: (index: number) => void;
+  isMuted: boolean;
+  setMuted: (muted: boolean) => void;
+  registerActiveVideo: (video: HTMLVideoElement | null) => void;
 }
 
 const ReelsContext = createContext<ReelsContextValue | null>(null);
@@ -22,7 +25,21 @@ export interface ReelsProviderProps {
 
 export function ReelsProvider({ children, reelCount }: ReelsProviderProps) {
   const [activeReelIndex, setActiveReelIndex] = useState(0);
+  const [isMuted, setMutedState] = useState(true);
   const scrollContainerRef = useRef<HTMLElement | null>(null);
+  const activeVideoRef = useRef<HTMLVideoElement | null>(null);
+
+  const setMuted = useCallback((muted: boolean) => {
+    setMutedState(muted);
+    if (!muted && activeVideoRef.current) {
+      activeVideoRef.current.muted = false;
+      activeVideoRef.current.play().catch(() => {});
+    }
+  }, []);
+
+  const registerActiveVideo = useCallback((video: HTMLVideoElement | null) => {
+    activeVideoRef.current = video;
+  }, []);
 
   const scrollToReel = useCallback(
     (index: number) => {
@@ -53,7 +70,7 @@ export function ReelsProvider({ children, reelCount }: ReelsProviderProps) {
   }, [scrollContainerRef, reelCount]);
 
   return (
-    <ReelsContext.Provider value={{ activeReelIndex, scrollToReel }}>
+    <ReelsContext.Provider value={{ activeReelIndex, scrollToReel, isMuted, setMuted, registerActiveVideo }}>
       <section
         ref={scrollContainerRef}
         className="flex min-h-0 flex-1 flex-col items-center overflow-y-auto overflow-x-hidden snap-y snap-mandatory overscroll-y-none text-whit"
