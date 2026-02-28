@@ -47,7 +47,7 @@ export function NavSidebar() {
               />
             )}
             <span
-              className="max-w-0 overflow-hidden whitespace-nowrap text-lg font-medium opacity-0 transition-all duration-200 group-hover:max-w-[12rem] group-hover:opacity-100"
+              className="font-instagram max-w-0 overflow-hidden whitespace-nowrap text-lg font-medium opacity-0 transition-all duration-200 group-hover:max-w-[12rem] group-hover:opacity-100"
             >
               {item.label}
             </span>

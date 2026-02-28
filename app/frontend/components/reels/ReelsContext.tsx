@@ -73,7 +73,7 @@ export function ReelsProvider({ children, reelCount }: ReelsProviderProps) {
     <ReelsContext.Provider value={{ activeReelIndex, scrollToReel, isMuted, setMuted, registerActiveVideo }}>
       <section
         ref={scrollContainerRef}
-        className="flex min-h-0 flex-1 flex-col items-center overflow-y-auto overflow-x-hidden snap-y snap-mandatory overscroll-y-none text-whit"
+        className="font-roboto flex min-h-0 flex-1 flex-col items-center overflow-y-auto overflow-x-hidden snap-y snap-mandatory overscroll-y-none text-white"
       >
         {children}
       </section>
