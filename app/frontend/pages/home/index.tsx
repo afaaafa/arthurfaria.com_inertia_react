@@ -1,3 +1,4 @@
+import { ContactForm } from "@/components/ContactForm";
 import { NavSidebar } from "@/components/NavSidebar";
 
 import {
@@ -16,7 +17,10 @@ const VIDEO_PATHS = [
   "/videos/gta-01.mp4",
   "/videos/minecraft-01.mp4",
   "/videos/subway-surfers-01.mp4",
-  "/videos/roblox-01.mp4"
+  "/videos/roblox-01.mp4",
+  "/videos/satisfying-01.mp4",
+  "/videos/satisfying-02.mp4",
+  "/videos/barber-01.mp4"
 ];
 
 const CONTACT_INFO = {
@@ -160,6 +164,10 @@ export default function Index() {
               />
             }
           />
+        </ReelCard>
+
+        <ReelCard id="contact">
+          <ContactForm />
         </ReelCard>
       </ReelsProvider>
     </div>

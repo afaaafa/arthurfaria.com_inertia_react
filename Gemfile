@@ -53,6 +53,10 @@ end
 group :development do
   # Use console on exceptions pages [https://github.com/rails/web-console]
   gem "web-console"
+  # Open emails in the browser instead of sending them
+  gem "letter_opener"
+  # Web UI to browse emails at /letter_opener
+  gem "letter_opener_web"
 end
 
 group :test do

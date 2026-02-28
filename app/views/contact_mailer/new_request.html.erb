@@ -1,0 +1,11 @@
+<h2>New contact request</h2>
+
+<p><strong>Name:</strong> <%= @name %></p>
+<p><strong>Email:</strong> <%= @email %></p>
+
+<p><strong>Message:</strong></p>
+<blockquote style="border-left: 4px solid #ccc; padding-left: 1em; margin: 1em 0;">
+  <%= simple_format(@message) %>
+</blockquote>
+
+<p><em>Sent on <%= l(Time.current, format: :long) %> via arthurfaria.com</em></p>

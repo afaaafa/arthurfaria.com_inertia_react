@@ -4,11 +4,13 @@ import { LikeButton } from './LikeButton';
 export interface ReelCardProps {
   children: ReactNode;
   className?: string;
+  id?: string;
 }
 
-export function ReelCard({ children, className = '' }: ReelCardProps) {
-  return (    
+export function ReelCard({ children, className = '', id }: ReelCardProps) {
+  return (
     <div
+      id={id}
       className={`
         relative flex flex-col items-center justify-center
         w-full max-w-[540px] 
