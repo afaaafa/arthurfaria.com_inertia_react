@@ -11,25 +11,17 @@ import {
 } from "@/components/reels";
 import { useState } from "react";
 
-const REEL_COUNT = 5;
-
-const VIDEO_PATHS = [
-  "/videos/gta-01.mp4",
-  "/videos/minecraft-01.mp4",
-  "/videos/subway-surfers-01.mp4",
-  "/videos/roblox-01.mp4",
-  "/videos/roblox-02.mp4",
-  "/videos/satisfying-01.mp4",
-  "/videos/satisfying-02.mp4",
-  "/videos/barber-01.mp4"
-];
+interface HomePageProps {
+  video_paths: string[];
+  reel_count: number;
+}
 
 const CONTACT_INFO = {
   linkedin: "https://www.linkedin.com/in/arfaria/",
   github: "https://github.com/afaaafa",
 };
 
-const LANGUAGES  = [
+const LANGUAGES = [
   { label: "Ruby", className: "rounded-full border-red-900 bg-red-500 text-white" },
   { label: "JavaScript", className: "rounded-full border-yellow-900 bg-yellow-300 text-black" },
   { label: "TypeScript", className: "rounded-full border-blue-900 bg-blue-500 text-white" },
@@ -39,25 +31,25 @@ const FRAMEWORKS = [
   { label: "Rails", className: "border-red-800 bg-red-100 text-red-800" },
   { label: "React", className: "border-cyan-800 bg-cyan-100 text-cyan-800" },
   { label: "Next.js", className: "border-black-800 bg-zinc-800 text-white" },
-  { label: "Node.js", className: "border-green-800 bg-green-100 text-green-800" }
+  { label: "Node.js", className: "border-green-800 bg-green-100 text-green-800" },
 ];
 
-export default function Index() {
+export default function Index({ video_paths, reel_count }: HomePageProps) {
   const [reelVideoIndices] = useState(() =>
-    Array.from({ length: REEL_COUNT }, () =>
-      Math.floor(Math.random() * VIDEO_PATHS.length)
+    Array.from({ length: reel_count }, () =>
+      Math.floor(Math.random() * video_paths.length)
     )
   );
 
   const videoForReel = (reelIndex: number) =>
-    VIDEO_PATHS[reelVideoIndices[reelIndex]];
+    video_paths[reelVideoIndices[reelIndex]];
 
   const videoClassName = "h-full w-full rounded-b-2xl object-cover";
 
   return (
     <div className="flex h-screen flex-col overflow-hidden py-4">
       <NavSidebar />
-      <ReelsProvider reelCount={REEL_COUNT}>
+      <ReelsProvider reelCount={reel_count}>
         <ReelCard>
           <ReelTemplateWelcome
             reelIndex={0}
@@ -109,7 +101,7 @@ export default function Index() {
             achievements={[
               "Developed a real estate management platform using Next.js, enabling centralized cataloging and automated price updates for brokers and sales teams",
               "Implemented automated property synchronization via third-party APIs, reducing manual updates and operational overhead",
-              "Increased CTR by 60% on “Contact Us” button for a solar energy landing page",
+              "Increased CTR by 60% on \"Contact Us\" button for a solar energy landing page",
             ]}
             lowerContent={
               <ReelVideo
@@ -149,7 +141,7 @@ export default function Index() {
             videoContent={
               <ReelVideo
                 reelIndex={4}
-                src='/videos/pov.mp4'
+                src="/videos/reels/pov.mp4"
                 className={videoClassName}
               />
             }

@@ -49,7 +49,7 @@ def main
   end
 
   project_root = File.expand_path("..", __dir__)
-  out_dir = File.join(project_root, "public", "videos")
+  out_dir = File.join(project_root, "public", "videos", "brainrot")
   FileUtils.mkdir_p(out_dir)
 
   base_name = "original_#{Time.now.to_i}"
