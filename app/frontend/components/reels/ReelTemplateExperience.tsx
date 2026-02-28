@@ -59,6 +59,9 @@ export function ReelTemplateExperience({
       ? true
       : reels.activeReelIndex === reelIndex;
 
+  const hasCaption =
+    (period != null && period !== "") || (tag != null && tag !== "");
+
   return (
     <ReelTemplateLayout
       upperContent={
@@ -75,19 +78,6 @@ export function ReelTemplateExperience({
             <motion.p className="mt-1 text-3xl font-bold" variants={itemFadeInUp}>
               {company}
             </motion.p>
-            {period != null && period !== "" && (
-              <motion.p className="mt-1 text-sm font-medium opacity-80" variants={itemFadeInUp}>
-                {period}
-              </motion.p>
-            )}
-            {tag != null && tag !== "" && (
-              <motion.span
-                className={`mt-2 inline-flex w-fit rounded-full ${tagColor ?? "bg-red-600"} px-3 py-1 text-base font-medium text-white`}
-                variants={itemFadeInUp}
-              >
-                {tag}
-              </motion.span>
-            )}
             <motion.div className="mt-4 border-t border-neutral-600" aria-hidden variants={itemFadeInUp} />
             <motion.ul
               className="mt-4 list-disc space-y-2 pl-5 text-base leading-relaxed opacity-95"
@@ -102,7 +92,30 @@ export function ReelTemplateExperience({
           </motion.div>
         </div>
       }
-      lowerContent={lowerContent}
+      lowerContent={
+        <div className="relative h-full w-full">
+          <div className="absolute inset-0">{lowerContent}</div>
+          {hasCaption && (
+            <div
+              className="rounded-b-2xl absolute inset-x-0 bottom-0 flex flex-col gap-1.5 bg-gradient-to-t from-black/90 via-black/50 to-transparent px-5 pb-4 pt-10"
+              aria-hidden
+            >
+              {period != null && period !== "" && (
+                <p className="text-sm text-white/95 drop-shadow-[0_1px_2px_rgba(0,0,0,0.8)]">
+                  {period}
+                </p>
+              )}
+              {tag != null && tag !== "" && (
+                <span
+                  className={`inline-flex w-fit rounded-full ${tagColor ?? "bg-red-600"} px-2.5 py-0.5 text-xs font-medium text-white`}
+                >
+                  {tag}
+                </span>
+              )}
+            </div>
+          )}
+        </div>
+      }
     />
   );
 }
