@@ -161,7 +161,6 @@ export function ReelTemplateWelcome({
               ))}
             </motion.div>
 
-            {/* Atalhos rápidos para outros reels */}
             <motion.div
               className="mt-[25%] flex flex-wrap items-center justify-center gap-2 text-xs"
               variants={itemFadeInUp}
@@ -173,13 +172,13 @@ export function ReelTemplateWelcome({
               >
                 Experience
               </button>
-              <button
+              {/* <button
                 type="button"
                 onClick={() => handleJumpToReel(5)}
-                className="rounded-full border border-white/15 bg-white/5 px-3 py-1 text-xs font-medium text-white/80 transition hover:border-white/40 hover:bg-white/10"
-              >
-                Projects
-              </button>
+                className="rounded-full border border-white/15 bg-white/5 px-3 py-1 text-xs font-medium text-white/80 transition hover:border-white/40 hover:bg-white/10" */}
+              {/* > */}
+              {/* Projects */}
+              {/* </button> */}
               <button
                 type="button"
                 onClick={() => handleJumpToReel(4)}

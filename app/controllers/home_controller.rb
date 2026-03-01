@@ -1,10 +1,7 @@
 class HomeController < ApplicationController
   def index
     video_paths = video_paths_from_public
-    render inertia: {
-      video_paths: video_paths,
-      reel_count: video_paths.length
-    }
+    render inertia: { video_paths: video_paths }
   end
 
   private

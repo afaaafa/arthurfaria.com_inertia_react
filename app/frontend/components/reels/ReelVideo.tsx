@@ -22,6 +22,7 @@ export function ReelVideo({ reelIndex, src, className = "" }: ReelVideoProps) {
     if (isActive) {
       reels?.registerActiveVideo(video);
       video.muted = shouldMute;
+      video.loop = true;
       video.play().catch(() => {});
     } else {
       reels?.registerActiveVideo(null);

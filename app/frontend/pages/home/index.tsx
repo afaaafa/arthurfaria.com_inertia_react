@@ -8,12 +8,16 @@ import {
   ReelOnlyVideoTemplate,
   ReelTemplateWelcome,
   ReelVideo,
+  ReelOnlyTextTemplate,
 } from "@/components/reels";
 import { useState } from "react";
 
+const REEL_COUNT = 18; // Starts in 0
+
+const POOL_REEL_COUNT = 3; // Videos inside public/videos/brainrot
+
 interface HomePageProps {
   video_paths: string[];
-  reel_count: number;
 }
 
 const CONTACT_INFO = {
@@ -34,22 +38,33 @@ const FRAMEWORKS = [
   { label: "Node.js", className: "border-green-800 bg-green-100 text-green-800" },
 ];
 
-export default function Index({ video_paths, reel_count }: HomePageProps) {
-  const [reelVideoIndices] = useState(() =>
-    Array.from({ length: reel_count }, () =>
-      Math.floor(Math.random() * video_paths.length)
-    )
+function pickPoolIndicesNoConsecutive(poolLength: number, count: number): number[] {
+  if (poolLength <= 0 || count <= 0) return [];
+  const indices: number[] = [];
+  for (let i = 0; i < count; i++) {
+    let idx: number;
+    do {
+      idx = Math.floor(Math.random() * poolLength);
+    } while (i > 0 && idx === indices[i - 1] && poolLength > 1);
+    indices.push(idx);
+  }
+  return indices;
+}
+
+export default function Index({ video_paths }: HomePageProps) {
+  const [poolVideoIndices] = useState(() =>
+    pickPoolIndicesNoConsecutive(video_paths.length, POOL_REEL_COUNT)
   );
 
   const videoForReel = (reelIndex: number) =>
-    video_paths[reelVideoIndices[reelIndex]];
+    video_paths[poolVideoIndices[reelIndex - 1]];
 
   const videoClassName = "h-full w-full rounded-b-2xl object-cover";
 
   return (
     <div className="flex h-screen flex-col overflow-hidden py-4">
       <NavSidebar />
-      <ReelsProvider reelCount={reel_count}>
+      <ReelsProvider reelCount={REEL_COUNT}>
         <ReelCard>
           <ReelTemplateWelcome
             reelIndex={0}
@@ -138,6 +153,7 @@ export default function Index({ video_paths, reel_count }: HomePageProps) {
         <ReelCard>
           <ReelOnlyVideoTemplate
             title="POV: You are a software engineering student at PUC Minas"
+            subtitle="B.Sc. Software Engineering, PUC Minas"
             videoContent={
               <ReelVideo
                 reelIndex={4}
@@ -146,8 +162,177 @@ export default function Index({ video_paths, reel_count }: HomePageProps) {
               />
             }
           >
-            <p>B.Sc. Software Engineering, PUC Minas</p>
           </ReelOnlyVideoTemplate>
+        </ReelCard>
+
+        <ReelCard>
+          <ReelOnlyTextTemplate
+            reelIndex={5}
+            title="And now, a set of random facts about me"
+          >
+            <p>I'm not that interesting</p>
+          </ReelOnlyTextTemplate>
+        </ReelCard>
+
+        <ReelCard>
+          <ReelOnlyVideoTemplate
+            title="I used to have a mustache"
+            subtitle="But my girlfriend made me shave it off"
+            videoContent={
+              <ReelVideo
+                reelIndex={6}
+                src="/videos/reels/mustache.mp4"
+                className={videoClassName}
+              />
+            }
+            
+          >
+          <p>Sad story...</p>
+          </ReelOnlyVideoTemplate>
+        </ReelCard>
+
+        <ReelCard>
+          <ReelOnlyVideoTemplate
+            subtitle="I used to make content on Instagram about Bug Bounty"
+            videoContent={
+              <ReelVideo
+                reelIndex={7}
+                src="/videos/reels/arthurxfaria.mp4"
+                className={videoClassName}
+              />
+            }
+          >
+            <p>Then I stopped because I found out that I didn't like short-form content videos... look the irony here</p>
+          </ReelOnlyVideoTemplate>
+        </ReelCard>
+
+
+        <ReelCard>
+          <ReelOnlyVideoTemplate
+            title="I have a frenchie named Samuel"
+            subtitle="He's a good boy"
+            videoContent={
+              <ReelVideo
+                reelIndex={8}
+                src="/videos/reels/samuca.mp4"
+                className={videoClassName}
+              />
+            }
+          >
+            <p>I also have a pincher called Geraldo and another pincher called Lili. She is 17 years old...</p>
+          </ReelOnlyVideoTemplate>
+        </ReelCard>
+
+        <ReelCard>
+          <ReelOnlyVideoTemplate
+            title="My favorites movies are Rocky 1 and 2"
+            subtitle="I didn't like the third and fifth one"
+            videoContent={
+              <ReelVideo
+                reelIndex={9}
+                src="/videos/reels/rocky.mp4"
+                className={videoClassName}
+              />
+            }
+          >
+           <p>This video is from Rocky 4 btw...</p>
+          </ReelOnlyVideoTemplate>
+        </ReelCard>
+
+        <ReelCard>
+          <ReelOnlyTextTemplate
+            reelIndex={10}
+            title="Some good reels for you all"
+          >
+            <p>Selected after a brainrot session... hard work...</p>
+          </ReelOnlyTextTemplate>
+        </ReelCard>
+
+        <ReelCard>
+          <ReelOnlyVideoTemplate
+            videoContent={
+              <ReelVideo
+                reelIndex={11}
+                src="/videos/reels/boss-gpt.mp4"
+                className={videoClassName}
+              />
+            }
+          >
+          </ReelOnlyVideoTemplate>
+        </ReelCard>
+
+        <ReelCard>
+          <ReelOnlyVideoTemplate
+            videoContent={
+              <ReelVideo
+                reelIndex={12}
+                src="/videos/reels/poema.mp4"
+                className={videoClassName}
+              />
+            }
+          >
+          </ReelOnlyVideoTemplate>
+        </ReelCard>
+
+        <ReelCard>
+          <ReelOnlyVideoTemplate
+            videoContent={
+              <ReelVideo
+                reelIndex={13}
+                src="/videos/reels/spiderman.mp4"
+                className={videoClassName}
+              />
+            }
+          >
+          </ReelOnlyVideoTemplate>
+        </ReelCard>
+
+        <ReelCard>
+          <ReelOnlyVideoTemplate
+            videoContent={
+              <ReelVideo
+                reelIndex={14}
+                src="/videos/reels/infinite-loop.mp4"
+                className={videoClassName}
+              />
+            }
+          >
+          </ReelOnlyVideoTemplate>
+        </ReelCard>
+
+        <ReelCard>
+          <ReelOnlyVideoTemplate
+            videoContent={
+              <ReelVideo
+                reelIndex={15}
+                src="/videos/reels/unemployement.mp4"
+                className={videoClassName}
+              />
+            }
+          >
+          </ReelOnlyVideoTemplate>
+        </ReelCard>
+
+        <ReelCard>
+          <ReelOnlyVideoTemplate
+            videoContent={
+              <ReelVideo
+                reelIndex={16}
+                src="/videos/reels/what-is-bro-doing.mp4"
+                className={videoClassName}
+              />
+            }
+          >
+          </ReelOnlyVideoTemplate>
+        </ReelCard>
+
+        <ReelCard>
+          <ReelOnlyTextTemplate
+            reelIndex={17}
+            title="This project was built with Inertia + Rails and it is open source"
+          >
+            <p>You can find the source code on <a href="https://github.com/afaaafa/arthurfaria.com" target="_blank" className="text-blue-500">GitHub</a></p>
+          </ReelOnlyTextTemplate>
         </ReelCard>
 
         <ReelCard id="contact">

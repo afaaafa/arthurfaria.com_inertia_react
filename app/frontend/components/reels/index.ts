@@ -21,6 +21,10 @@ export {
   ReelOnlyVideoTemplate,
   type ReelOnlyVideoTemplateProps,
 } from './ReelOnlyVideoTemplate';
+export {
+  ReelOnlyTextTemplate,
+  type ReelOnlyTextTemplateProps,
+} from './ReelOnlyTextTemplate';
 
 export { ReelVideo, type ReelVideoProps } from './ReelVideo';
 export { LikeButton, type LikeButtonProps } from './LikeButton';
